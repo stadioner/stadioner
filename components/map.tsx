@@ -680,6 +680,16 @@ const defaultMarkers: ExternalMarker[] = [
         <p>Chrastavice 57, 344 01 Domažlice</p>
       </>
     )
+  },
+  {
+    position: [49.4748338, 13.073003],
+    iconUrl: '/map/limo.svg',
+    popupContent: (
+      <>
+        <p className='text-lg font-bold'>Potraviny Kanice</p>
+        <p>Kanice 32, 345 43 Koloveč</p>
+      </>
+    )
   }
 ]
 
