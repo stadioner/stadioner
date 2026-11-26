@@ -150,9 +150,9 @@ export const takeoverContent: Record<TakeoverLanguage, TakeoverSectionCopy> = {
       ctaToForm: 'Chci domluvit termín'
     },
     contactFaq: {
-      title: 'Domluvíme Tap Takeover',
+      title: 'Napište nám',
       description:
-        'Napište nám hospodu, orientační termín a počet hostů. Ozveme se s konkrétním návrhem.',
+        'Stačí hospoda, orientační termín a počet hostů. Ozveme se s konkrétním návrhem.',
       formTitle: 'Nezávazná poptávka',
       faqTitle: 'Časté dotazy'
     },
@@ -264,9 +264,9 @@ export const takeoverContent: Record<TakeoverLanguage, TakeoverSectionCopy> = {
       ctaToForm: 'Request a date'
     },
     contactFaq: {
-      title: 'Book a Tap Takeover',
+      title: 'Write to us',
       description:
-        'Tell us Your venue, a rough date and guest count. We will reply with a concrete proposal.',
+        'Venue, rough date and guest count is enough. We will reply with a concrete proposal.',
       formTitle: 'Non-binding inquiry',
       faqTitle: 'FAQ'
     },
@@ -378,9 +378,9 @@ export const takeoverContent: Record<TakeoverLanguage, TakeoverSectionCopy> = {
       ctaToForm: 'Termin anfragen'
     },
     contactFaq: {
-      title: 'Tap Takeover vereinbaren',
+      title: 'Schreiben Sie uns',
       description:
-        'Schreiben Sie uns Kneipe, ungefähres Datum und Gästezahl. Wir melden uns mit einem konkreten Vorschlag.',
+        'Kneipe, ungefähres Datum und Gästezahl reichen. Wir melden uns mit einem konkreten Vorschlag.',
       formTitle: 'Unverbindliche Anfrage',
       faqTitle: 'FAQ'
     },
