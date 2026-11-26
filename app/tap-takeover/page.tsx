@@ -8,7 +8,7 @@ import { TakeoverProfitCalculator } from './_components/profit-calculator'
 
 export default function TapTakeoverPage() {
   return (
-    <main className='bg-brand-primary'>
+    <main className='bg-brand-primary pb-20'>
       <TakeoverHero />
       <TakeoverOverview />
       <div
