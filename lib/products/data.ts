@@ -194,7 +194,8 @@ export const beersCs: Product[] = [
       { label: 'STUPEŇ', value: '15°' }
     ],
     image: '/products/pivo/inuithead/bottle.webp',
-    icon: '/products/pivo/inuithead/icon.webp'
+    icon: '/products/pivo/inuithead/icon.webp',
+    ingredients: '/products/pivo/inuithead/etiq.webp'
   }
 ]
 
@@ -517,7 +518,8 @@ export const beersEn: Product[] = [
       { label: 'DEGREE', value: '15°' }
     ],
     image: '/products/pivo/inuithead/bottle.webp',
-    icon: '/products/pivo/inuithead/icon.webp'
+    icon: '/products/pivo/inuithead/icon.webp',
+    ingredients: '/products/pivo/inuithead/etiq.webp'
   }
 ]
 
@@ -840,7 +842,8 @@ export const beersDe: Product[] = [
       { label: 'GRAD', value: '15°' }
     ],
     image: '/products/pivo/inuithead/bottle.webp',
-    icon: '/products/pivo/inuithead/icon.webp'
+    icon: '/products/pivo/inuithead/icon.webp',
+    ingredients: '/products/pivo/inuithead/etiq.webp'
   }
 ]
 
