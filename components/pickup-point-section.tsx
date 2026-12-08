@@ -19,6 +19,21 @@ type OpeningHourRow = {
   closed: boolean
 }
 
+type HolidayHourRow = {
+  key: string
+  label: string
+  value: string
+  closed: boolean
+  dateFrom: string
+  dateTo: string
+}
+
+type HolidayHoursSection = {
+  key: string
+  title: string
+  rows: HolidayHourRow[]
+}
+
 type PickupPointContent = {
   sectionTitle: string
   address: string
@@ -29,11 +44,12 @@ type PickupPointContent = {
   openingHoursTitle: string
   openingHours: OpeningHourRow[]
   closedLabel: string
-  closureNotice: string
+  holidayHoursTitle: string
+  holidayHours: HolidayHoursSection[]
 }
 
-/** Inclusive last day the one-off closure stays on the page (Europe/Prague). */
-const COMPANY_STORE_CLOSED_ON = '2026-11-17'
+/** Inclusive last day holiday hours stay on the page (Europe/Prague). */
+const HOLIDAY_HOURS_UNTIL = '2027-01-09'
 
 function pragueDateKey(date: Date): string {
   return new Intl.DateTimeFormat('en-CA', {
@@ -43,6 +59,8 @@ function pragueDateKey(date: Date): string {
     day: '2-digit'
   }).format(date)
 }
+
+const holidayOpenHours = '9:00 - 11:30 | 12:30 - 17:00'
 
 const contentByLanguage: Record<SupportedLanguage, PickupPointContent> = {
   cs: {
@@ -74,7 +92,93 @@ const contentByLanguage: Record<SupportedLanguage, PickupPointContent> = {
       { key: 'sun', label: 'Neděle', value: 'ZAVŘENO', closed: true }
     ],
     closedLabel: 'ZAVŘENO',
-    closureNotice: '17. 11. 2026 je podniková prodejna zavřená.'
+    holidayHoursTitle: 'Přes svátky',
+    holidayHours: [
+      {
+        key: 'dec-2026',
+        title: 'Prosinec 2026',
+        rows: [
+          {
+            key: 'dec-21-23',
+            label: '21.–23. 12.',
+            value: holidayOpenHours,
+            closed: false,
+            dateFrom: '2026-12-21',
+            dateTo: '2026-12-23'
+          },
+          {
+            key: 'dec-24',
+            label: '24. 12.',
+            value: 'ZAVŘENO',
+            closed: true,
+            dateFrom: '2026-12-24',
+            dateTo: '2026-12-24'
+          },
+          {
+            key: 'dec-25-29',
+            label: '25.–29. 12.',
+            value: 'ZAVŘENO',
+            closed: true,
+            dateFrom: '2026-12-25',
+            dateTo: '2026-12-29'
+          },
+          {
+            key: 'dec-30',
+            label: '30. 12.',
+            value: holidayOpenHours,
+            closed: false,
+            dateFrom: '2026-12-30',
+            dateTo: '2026-12-30'
+          },
+          {
+            key: 'dec-31',
+            label: '31. 12.',
+            value: 'ZAVŘENO',
+            closed: true,
+            dateFrom: '2026-12-31',
+            dateTo: '2026-12-31'
+          }
+        ]
+      },
+      {
+        key: 'jan-2027',
+        title: 'Leden 2027',
+        rows: [
+          {
+            key: 'jan-1-3',
+            label: '1.–3. 1.',
+            value: 'ZAVŘENO',
+            closed: true,
+            dateFrom: '2027-01-01',
+            dateTo: '2027-01-03'
+          },
+          {
+            key: 'jan-4-7',
+            label: '4.–7. 1.',
+            value: 'INVENTURA',
+            closed: true,
+            dateFrom: '2027-01-04',
+            dateTo: '2027-01-07'
+          },
+          {
+            key: 'jan-8',
+            label: '8. 1.',
+            value: holidayOpenHours,
+            closed: false,
+            dateFrom: '2027-01-08',
+            dateTo: '2027-01-08'
+          },
+          {
+            key: 'jan-9',
+            label: '9. 1.',
+            value: holidayOpenHours,
+            closed: false,
+            dateFrom: '2027-01-09',
+            dateTo: '2027-01-09'
+          }
+        ]
+      }
+    ]
   },
   en: {
     sectionTitle: 'Company Store',
@@ -105,7 +209,93 @@ const contentByLanguage: Record<SupportedLanguage, PickupPointContent> = {
       { key: 'sun', label: 'Sunday', value: 'CLOSED', closed: true }
     ],
     closedLabel: 'CLOSED',
-    closureNotice: 'The company store is closed on 17 November 2026.'
+    holidayHoursTitle: 'Holiday hours',
+    holidayHours: [
+      {
+        key: 'dec-2026',
+        title: 'December 2026',
+        rows: [
+          {
+            key: 'dec-21-23',
+            label: '21–23 Dec',
+            value: holidayOpenHours,
+            closed: false,
+            dateFrom: '2026-12-21',
+            dateTo: '2026-12-23'
+          },
+          {
+            key: 'dec-24',
+            label: '24 Dec',
+            value: 'CLOSED',
+            closed: true,
+            dateFrom: '2026-12-24',
+            dateTo: '2026-12-24'
+          },
+          {
+            key: 'dec-25-29',
+            label: '25–29 Dec',
+            value: 'CLOSED',
+            closed: true,
+            dateFrom: '2026-12-25',
+            dateTo: '2026-12-29'
+          },
+          {
+            key: 'dec-30',
+            label: '30 Dec',
+            value: holidayOpenHours,
+            closed: false,
+            dateFrom: '2026-12-30',
+            dateTo: '2026-12-30'
+          },
+          {
+            key: 'dec-31',
+            label: '31 Dec',
+            value: 'CLOSED',
+            closed: true,
+            dateFrom: '2026-12-31',
+            dateTo: '2026-12-31'
+          }
+        ]
+      },
+      {
+        key: 'jan-2027',
+        title: 'January 2027',
+        rows: [
+          {
+            key: 'jan-1-3',
+            label: '1–3 Jan',
+            value: 'CLOSED',
+            closed: true,
+            dateFrom: '2027-01-01',
+            dateTo: '2027-01-03'
+          },
+          {
+            key: 'jan-4-7',
+            label: '4–7 Jan',
+            value: 'INVENTORY',
+            closed: true,
+            dateFrom: '2027-01-04',
+            dateTo: '2027-01-07'
+          },
+          {
+            key: 'jan-8',
+            label: '8 Jan',
+            value: holidayOpenHours,
+            closed: false,
+            dateFrom: '2027-01-08',
+            dateTo: '2027-01-08'
+          },
+          {
+            key: 'jan-9',
+            label: '9 Jan',
+            value: holidayOpenHours,
+            closed: false,
+            dateFrom: '2027-01-09',
+            dateTo: '2027-01-09'
+          }
+        ]
+      }
+    ]
   },
   de: {
     sectionTitle: 'Betriebsverkauf',
@@ -136,7 +326,93 @@ const contentByLanguage: Record<SupportedLanguage, PickupPointContent> = {
       { key: 'sun', label: 'Sonntag', value: 'GESCHLOSSEN', closed: true }
     ],
     closedLabel: 'GESCHLOSSEN',
-    closureNotice: 'Am 17. November 2026 ist der Betriebsverkauf geschlossen.'
+    holidayHoursTitle: 'Feiertagszeiten',
+    holidayHours: [
+      {
+        key: 'dec-2026',
+        title: 'Dezember 2026',
+        rows: [
+          {
+            key: 'dec-21-23',
+            label: '21.–23. 12.',
+            value: holidayOpenHours,
+            closed: false,
+            dateFrom: '2026-12-21',
+            dateTo: '2026-12-23'
+          },
+          {
+            key: 'dec-24',
+            label: '24. 12.',
+            value: 'GESCHLOSSEN',
+            closed: true,
+            dateFrom: '2026-12-24',
+            dateTo: '2026-12-24'
+          },
+          {
+            key: 'dec-25-29',
+            label: '25.–29. 12.',
+            value: 'GESCHLOSSEN',
+            closed: true,
+            dateFrom: '2026-12-25',
+            dateTo: '2026-12-29'
+          },
+          {
+            key: 'dec-30',
+            label: '30. 12.',
+            value: holidayOpenHours,
+            closed: false,
+            dateFrom: '2026-12-30',
+            dateTo: '2026-12-30'
+          },
+          {
+            key: 'dec-31',
+            label: '31. 12.',
+            value: 'GESCHLOSSEN',
+            closed: true,
+            dateFrom: '2026-12-31',
+            dateTo: '2026-12-31'
+          }
+        ]
+      },
+      {
+        key: 'jan-2027',
+        title: 'Januar 2027',
+        rows: [
+          {
+            key: 'jan-1-3',
+            label: '1.–3. 1.',
+            value: 'GESCHLOSSEN',
+            closed: true,
+            dateFrom: '2027-01-01',
+            dateTo: '2027-01-03'
+          },
+          {
+            key: 'jan-4-7',
+            label: '4.–7. 1.',
+            value: 'INVENTUR',
+            closed: true,
+            dateFrom: '2027-01-04',
+            dateTo: '2027-01-07'
+          },
+          {
+            key: 'jan-8',
+            label: '8. 1.',
+            value: holidayOpenHours,
+            closed: false,
+            dateFrom: '2027-01-08',
+            dateTo: '2027-01-08'
+          },
+          {
+            key: 'jan-9',
+            label: '9. 1.',
+            value: holidayOpenHours,
+            closed: false,
+            dateFrom: '2027-01-09',
+            dateTo: '2027-01-09'
+          }
+        ]
+      }
+    ]
   }
 }
 
@@ -165,10 +441,17 @@ export const PickupPointSection = ({
   const currentLanguage = isSupportedLanguage(language) ? language : 'cs'
   const content = contentByLanguage[currentLanguage]
   const todayKey = pragueDateKey(new Date())
-  const showClosureNotice = todayKey <= COMPANY_STORE_CLOSED_ON
-  const storeClosedToday = todayKey === COMPANY_STORE_CLOSED_ON
+  const showHolidayHours = todayKey <= HOLIDAY_HOURS_UNTIL
+  const holidayRowToday =
+    showHolidayHours ?
+      content.holidayHours
+        .flatMap((section) => section.rows)
+        .find(
+          (row) => todayKey >= row.dateFrom && todayKey <= row.dateTo
+        )
+    : undefined
   const currentDayKey =
-    storeClosedToday ? undefined : dayToRowKey[new Date().getDay()]
+    holidayRowToday ? undefined : dayToRowKey[new Date().getDay()]
 
   const textColumnRef = useRef<HTMLDivElement>(null)
   const [textColumnHeightPx, setTextColumnHeightPx] = useState<number | null>(
@@ -195,10 +478,48 @@ export const PickupPointSection = ({
 
   const openingHoursList = (
     <div className='space-y-1'>
-      {showClosureNotice ?
-        <p className='px-3 py-2 text-sm font-medium text-red-400'>
-          {content.closureNotice}
-        </p>
+      {showHolidayHours ?
+        <div className='mb-3 space-y-3 border-b border-zinc-600 pb-3'>
+          <p className='text-brand-primary px-3 text-sm font-semibold'>
+            {content.holidayHoursTitle}
+          </p>
+          {content.holidayHours.map((section) => (
+            <div
+              key={section.key}
+              className='space-y-1'
+            >
+              <p className='px-3 pt-1 text-xs font-medium tracking-wide text-zinc-400 uppercase'>
+                {section.title}
+              </p>
+              {section.rows.map((row) => {
+                const isToday = holidayRowToday?.key === row.key
+
+                return (
+                  <div
+                    key={row.key}
+                    className={cn(
+                      'flex items-center justify-between px-3 py-2 text-zinc-100 transition-colors',
+                      isToday && 'bg-brand-primary text-brand-action'
+                    )}
+                  >
+                    <span className={cn(isToday && 'font-bold')}>
+                      {row.label}
+                    </span>
+                    <span
+                      className={cn(
+                        'font-medium',
+                        row.closed && !isToday && 'text-red-400',
+                        isToday && 'font-bold'
+                      )}
+                    >
+                      {row.value}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+          ))}
+        </div>
       : null}
       {content.openingHours.map((row) => {
         const isToday = row.key === currentDayKey
