@@ -20,7 +20,7 @@
 - Sanity CMS powers events, articles, Šalanda tap listing, weekly program, and event photo galleries; fetch through `sanity/lib/fetch.ts` so CMS edits appear without a full rebuild (same pattern as the events page).
 - Sales locations nav label is „Naše provozovny a partneři“ (three pages under `/prodejni-mista`): partner network (`sit-partneru`), company store / Podniková prodejna (`podnikova-prodejna`, formerly Výdejní místo), and Výčep Šalanda (`vycep-na-salade`); the nav item is a hover dropdown to those three targets.
 - Navbar (and footer) keep Produkty and E-shop as separate links; E-shop opens `https://eshop.stadioner.cz` (Shoptet) in a new tab (`ESHOP_HOME_URL`).
-- Public `/produkty` is a catalog viewer only (no packaging selector, buy button, or availability notice); bottle image only.
+- Public `/produkty` is a catalog viewer only (no packaging selector or buy button); bottle image only; shows a prominent `CatalogOverviewNotice` that this is an overview of products made so far and current stock is on the e-shop.
 - B2B product configurator lives on `/pro-firmy` (beers and lemonades; bottles and kegs); the product icon row is a bounded horizontal scroller, not an infinite carousel; packaging options remain on B2B only.
 - Multi-day events must show the full date range (not only the start date); homepage “next event” is driven by event date logic; unknown times stay hidden via Sanity `showTime` on `unifiedEvent`; past events without a recap are faded and non-navigable while events with a recap stay clickable (`lib/events/visibility.ts`).
 - Brand tokens: cream `#ede3c8`, action green `#3b492b`; shared `Border` is used across the UI; new UI (buttons, panels) should match existing brand patterns from other site sections.
