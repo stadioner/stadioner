@@ -9,6 +9,7 @@ import { useNewsletterForm } from '@/hooks/use-newsletter-form'
 import { getSalesLocationsHref } from '@/lib/i18n/sales-locations-nav'
 import { isSupportedLanguage } from '@/lib/i18n/site-languages'
 import { getProductMap } from '@/lib/products/data'
+import { ESHOP_HOME_URL } from '@/lib/products/utils'
 
 export const Footer = () => {
   const { language } = useLanguage()
@@ -43,6 +44,13 @@ export const Footer = () => {
               {language === 'cs' && 'Produkty'}
               {language === 'en' && 'Products'}
               {language === 'de' && 'Produkte'}
+            </Link>
+            <Link
+              href={ESHOP_HOME_URL}
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              E-shop
             </Link>
             <Link href={getSalesLocationsHref(currentLanguage, 'partners')}>
               {language === 'cs' && 'Síť partnerů'}

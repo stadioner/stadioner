@@ -9,6 +9,7 @@ import {
   type SupportedLanguage
 } from '@/lib/i18n/site-languages'
 import { getMobileMenuCloseLabel } from '@/lib/i18n/mobile-menu'
+import { ESHOP_HOME_URL } from '@/lib/products/utils'
 import { motion } from 'framer-motion'
 
 interface MenuProps {
@@ -76,12 +77,19 @@ export const Menu = ({ setIsOpen }: MenuProps) => {
               phone
               setIsOpen={setIsOpen}
               label={
-                currentLanguage === 'cs' ? 'Produkty / E-shop'
+                currentLanguage === 'cs' ? 'Produkty'
                 : currentLanguage === 'en' ?
-                  'Products / E-shop'
-                : 'Produkte / E-shop'
+                  'Products'
+                : 'Produkte'
               }
               href={`${localizedRootPath}/produkty`}
+            />
+            <NavItem
+              phone
+              setIsOpen={setIsOpen}
+              label='E-shop'
+              href={ESHOP_HOME_URL}
+              external
             />
           </MobileMenuSection>
 

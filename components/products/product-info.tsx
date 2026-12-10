@@ -13,14 +13,10 @@ import type { Product } from '@/types/products'
 
 interface ProductInfoProps {
   product: Product
-  buyUrl: string
   labels: {
     composition: string
     compositionTitle: string
-    depositNote: string
-    buy: string
   }
-  hideBuyButton?: boolean
   noteText?: string
   cta?: {
     label: string
@@ -31,9 +27,7 @@ interface ProductInfoProps {
 
 export const ProductInfo = ({
   product,
-  buyUrl,
   labels,
-  hideBuyButton = false,
   noteText,
   cta
 }: ProductInfoProps) => {
@@ -98,7 +92,7 @@ export const ProductInfo = ({
           : null}
         </AnimatePresence>
 
-        {hideBuyButton ?
+        {cta || noteText ?
           <div className='mt-2 sm:mt-3'>
             {cta ?
               <Button
@@ -119,23 +113,7 @@ export const ProductInfo = ({
               <p className='mt-2 text-xs text-zinc-300'>{noteText}</p>
             : null}
           </div>
-        : <div className='inline-flex flex-col items-start'>
-            <Button
-              asChild
-              variant='shop'
-              className='w-fit'
-            >
-              <Link
-                href={buyUrl}
-                target='_blank'
-                rel='noopener noreferrer'
-              >
-                {labels.buy}
-              </Link>
-            </Button>
-            <p className='mt-1 text-xs text-zinc-400'>{labels.depositNote}</p>
-          </div>
-        }
+        : null}
       </div>
     </div>
   )

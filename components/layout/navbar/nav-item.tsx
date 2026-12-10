@@ -9,6 +9,7 @@ interface NavItemProps {
   href: string
   label: string
   phone?: boolean
+  external?: boolean
   setIsOpen?: (state: boolean) => void
 }
 
@@ -16,12 +17,14 @@ export const NavItem: FC<NavItemProps> = ({
   href,
   label,
   phone,
+  external,
   setIsOpen
 }) => {
   const pathname = usePathname()
   const currentPath = pathname ?? ''
   const isActive =
-    href === '/' ?
+    external ? false
+    : href === '/' ?
       currentPath === '/'
     : currentPath === href || currentPath.startsWith(`${href}/`)
 
@@ -36,7 +39,13 @@ export const NavItem: FC<NavItemProps> = ({
         !phone && isActive && 'font-bold'
       )}
     >
-      <Link href={href}>{label}</Link>
+      <Link
+        href={href}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+      >
+        {label}
+      </Link>
     </li>
   )
 }

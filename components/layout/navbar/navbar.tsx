@@ -12,6 +12,7 @@ import { Border } from '@/components/border'
 import { LanguageSelector } from '@/components/layout/navbar/language-selector'
 import { Menu } from './menu'
 import { Container } from '@/components/container'
+import { ESHOP_HOME_URL } from '@/lib/products/utils'
 
 export const Navbar = () => {
   const { language } = useLanguage()
@@ -37,14 +38,19 @@ export const Navbar = () => {
                 <ul className='flex items-center gap-6'>
                   <NavItem
                     label={
-                      language === 'cs' ? 'Produkty / E-shop'
+                      language === 'cs' ? 'Produkty'
                       : language === 'en' ?
-                        'Products / E-shop'
+                        'Products'
                       : language === 'de' ?
-                        'Produkte / E-shop'
+                        'Produkte'
                       : ''
                     }
                     href={`${localizedRootPath}/produkty`}
+                  />
+                  <NavItem
+                    label='E-shop'
+                    href={ESHOP_HOME_URL}
+                    external
                   />
                   <SalesLocationsNav />
                   <NavItem

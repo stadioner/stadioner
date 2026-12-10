@@ -11,11 +11,9 @@ import { useProducts } from '@/hooks/use-products'
 import { CategorySelector } from './category-selector'
 import { ProductNavigation } from './product-navigation'
 import { PackagingSelector } from './packaging-selector'
-import { AvailabilityNotice } from './availability-notice'
 import { ProductImage } from './product-image'
 import { ProductInfo } from './product-info'
 import type { PackagingKey, PackagingOption } from '@/types/products'
-import { resolveEshopProductUrl } from '@/lib/products/utils'
 
 export const Products = ({
   rippedPaper,
@@ -58,7 +56,7 @@ export const Products = ({
   const labels = uiLabels[activeLang]
 
   const packagingOptions: PackagingOption[] = useMemo(() => {
-    if (!product || !productVariantUrls) {
+    if (!b2bMode || !product || !productVariantUrls) {
       return []
     }
 
@@ -96,7 +94,7 @@ export const Products = ({
       ...opt,
       available: availability ? availability[opt.key] : opt.key === 'bottle'
     }))
-  }, [product, productVariantUrls, labels, availabilityBySlug])
+  }, [b2bMode, product, productVariantUrls, labels, availabilityBySlug])
 
   if (!product || !productVariantUrls) {
     return null
@@ -106,13 +104,13 @@ export const Products = ({
     selectedPackagingBySlug[product.slug] || 'bottle'
 
   const displayedImage =
-    packagingOptions.find((o) => o.key === selectedPackaging)?.url ||
-    product.image
+    b2bMode ?
+      packagingOptions.find((o) => o.key === selectedPackaging)?.url ||
+      product.image
+    : product.image
   const selectedPackagingLabel =
     packagingOptions.find((o) => o.key === selectedPackaging)?.label ||
     labels.packaging
-
-  const buyUrl = resolveEshopProductUrl(product.url)
 
   const handlePackagingChange = (key: PackagingKey) => {
     setSelectedPackagingBySlug((prev) => ({
@@ -152,15 +150,13 @@ export const Products = ({
             onSelect={handleSelect}
           />
 
-          <PackagingSelector
-            options={packagingOptions}
-            selectedPackaging={selectedPackaging}
-            selectedPackagingLabel={selectedPackagingLabel}
-            onPackagingChange={handlePackagingChange}
-          />
-
-          {!b2bMode ?
-            <AvailabilityNotice text={labels.availabilityNotice} />
+          {b2bMode ?
+            <PackagingSelector
+              options={packagingOptions}
+              selectedPackaging={selectedPackaging}
+              selectedPackagingLabel={selectedPackagingLabel}
+              onPackagingChange={handlePackagingChange}
+            />
           : null}
 
           <div className='mt-4 flex flex-col items-stretch gap-4 sm:mt-6 sm:gap-8 md:mt-12 md:grid md:grid-cols-[2fr_1fr]'>
@@ -176,8 +172,6 @@ export const Products = ({
 
             <ProductInfo
               product={product}
-              buyUrl={buyUrl}
-              hideBuyButton={b2bMode}
               noteText={b2bMode ? b2bNote : undefined}
               cta={
                 b2bMode && b2bCtaLabel && b2bCtaHref ?
@@ -190,9 +184,7 @@ export const Products = ({
               }
               labels={{
                 composition: labels.composition,
-                compositionTitle: labels.compositionTitle,
-                depositNote: labels.depositNote,
-                buy: labels.buy
+                compositionTitle: labels.compositionTitle
               }}
             />
 
