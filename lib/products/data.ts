@@ -10,7 +10,7 @@ export const beersCs: Product[] = [
     slug: 'maorihead-13',
     url: 'https://eshop.stadioner.cz/maorihead-ipl-13/',
     description:
-      'Māorihead 13° je India Pale Lager chmelený novozélandskými chmely. Spojuje čistotu ležáku s výraznou chmelovou aromatikou – svěží, moderní a stále dobře pitelný speciál.',
+      'Māorihead 13° je India Pale Lager chmelený novozélandskými chmely. Spojuje čistotu ležáku s výraznou chmelovou aromatikou – svěží, moderní a stále dobře pitelný\u00A0speciál.',
     stats: [
       { label: 'TYP', value: 'IPL' },
       { label: 'STUPEŇ', value: '13°' }
