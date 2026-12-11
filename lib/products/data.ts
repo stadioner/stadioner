@@ -196,6 +196,42 @@ export const beersCs: Product[] = [
     image: '/products/pivo/inuithead/bottle.webp',
     icon: '/products/pivo/inuithead/icon.webp',
     ingredients: '/products/pivo/inuithead/etiq.webp'
+  },
+  {
+    name: 'Hraběnka 15°',
+    subtitle: 'Sweet cherry speciál',
+    category: 'pivo',
+    categoryLabel: 'Pivo',
+    slug: 'hrabenka-15',
+    description:
+      'Hraběnka 15° je tmavé silné ochucené pivo spodně kvašené s višňovým pyré ve stylu sweet cherry. Plnější tělo a 6,6 % alkoholu – speciál dostupný v lahvích i\u00A0sudech.',
+    stats: [
+      { label: 'TYP', value: 'Tmavé ochucené' },
+      { label: 'ABV', value: '6.6%' },
+      { label: 'STUPEŇ', value: '15°' }
+    ],
+    image: '/products/pivo/hrabenka/bottle.webp',
+    icon: '/products/pivo/hrabenka/icon.webp',
+    ingredients: '/products/pivo/hrabenka/etiq.webp',
+    packaging: ['bottle', 'barrel20', 'barrel30']
+  },
+  {
+    name: 'Hrabě 15°',
+    subtitle: 'Sour cherry speciál',
+    category: 'pivo',
+    categoryLabel: 'Pivo',
+    slug: 'hrabe-15',
+    description:
+      'Hrabě 15° je tmavé silné ochucené pivo spodně kvašené s višňovým pyré ve stylu sour cherry. Plnější tělo a 6,6 % alkoholu – speciál dostupný v lahvích i\u00A0sudech.',
+    stats: [
+      { label: 'TYP', value: 'Tmavé ochucené' },
+      { label: 'ABV', value: '6.6%' },
+      { label: 'STUPEŇ', value: '15°' }
+    ],
+    image: '/products/pivo/hrabe/bottle.webp',
+    icon: '/products/pivo/hrabe/icon.webp',
+    ingredients: '/products/pivo/hrabe/etiq.webp',
+    packaging: ['bottle', 'barrel20', 'barrel30']
   }
 ]
 
@@ -520,6 +556,42 @@ export const beersEn: Product[] = [
     image: '/products/pivo/inuithead/bottle.webp',
     icon: '/products/pivo/inuithead/icon.webp',
     ingredients: '/products/pivo/inuithead/etiq.webp'
+  },
+  {
+    name: 'Hraběnka 15°',
+    subtitle: 'Sweet cherry special',
+    category: 'pivo',
+    categoryLabel: 'Beer',
+    slug: 'hrabenka-15',
+    description:
+      'Hraběnka 15° is a dark strong flavored bottom-fermented beer with cherry puree in a sweet cherry style. Fuller body and 6.6% ABV – a special available in bottles and kegs.',
+    stats: [
+      { label: 'TYPE', value: 'Dark flavored' },
+      { label: 'ABV', value: '6.6%' },
+      { label: 'DEGREE', value: '15°' }
+    ],
+    image: '/products/pivo/hrabenka/bottle.webp',
+    icon: '/products/pivo/hrabenka/icon.webp',
+    ingredients: '/products/pivo/hrabenka/etiq.webp',
+    packaging: ['bottle', 'barrel20', 'barrel30']
+  },
+  {
+    name: 'Hrabě 15°',
+    subtitle: 'Sour cherry special',
+    category: 'pivo',
+    categoryLabel: 'Beer',
+    slug: 'hrabe-15',
+    description:
+      'Hrabě 15° is a dark strong flavored bottom-fermented beer with cherry puree in a sour cherry style. Fuller body and 6.6% ABV – a special available in bottles and kegs.',
+    stats: [
+      { label: 'TYPE', value: 'Dark flavored' },
+      { label: 'ABV', value: '6.6%' },
+      { label: 'DEGREE', value: '15°' }
+    ],
+    image: '/products/pivo/hrabe/bottle.webp',
+    icon: '/products/pivo/hrabe/icon.webp',
+    ingredients: '/products/pivo/hrabe/etiq.webp',
+    packaging: ['bottle', 'barrel20', 'barrel30']
   }
 ]
 
@@ -844,6 +916,42 @@ export const beersDe: Product[] = [
     image: '/products/pivo/inuithead/bottle.webp',
     icon: '/products/pivo/inuithead/icon.webp',
     ingredients: '/products/pivo/inuithead/etiq.webp'
+  },
+  {
+    name: 'Hraběnka 15°',
+    subtitle: 'Sweet-Cherry-Spezial',
+    category: 'pivo',
+    categoryLabel: 'Bier',
+    slug: 'hrabenka-15',
+    description:
+      'Hraběnka 15° ist ein dunkles starkes aromatisiertes untergäriges Bier mit Kirschpüree im Sweet-Cherry-Stil. Vollerer Körper und 6,6 % Alkohol – ein Spezial in Flaschen und Fässern.',
+    stats: [
+      { label: 'TYP', value: 'Dunkles aromatisiert' },
+      { label: 'ABV', value: '6.6%' },
+      { label: 'GRAD', value: '15°' }
+    ],
+    image: '/products/pivo/hrabenka/bottle.webp',
+    icon: '/products/pivo/hrabenka/icon.webp',
+    ingredients: '/products/pivo/hrabenka/etiq.webp',
+    packaging: ['bottle', 'barrel20', 'barrel30']
+  },
+  {
+    name: 'Hrabě 15°',
+    subtitle: 'Sour-Cherry-Spezial',
+    category: 'pivo',
+    categoryLabel: 'Bier',
+    slug: 'hrabe-15',
+    description:
+      'Hrabě 15° ist ein dunkles starkes aromatisiertes untergäriges Bier mit Kirschpüree im Sour-Cherry-Stil. Vollerer Körper und 6,6 % Alkohol – ein Spezial in Flaschen und Fässern.',
+    stats: [
+      { label: 'TYP', value: 'Dunkles aromatisiert' },
+      { label: 'ABV', value: '6.6%' },
+      { label: 'GRAD', value: '15°' }
+    ],
+    image: '/products/pivo/hrabe/bottle.webp',
+    icon: '/products/pivo/hrabe/icon.webp',
+    ingredients: '/products/pivo/hrabe/etiq.webp',
+    packaging: ['bottle', 'barrel20', 'barrel30']
   }
 ]
 
