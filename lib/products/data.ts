@@ -179,7 +179,7 @@ export const beersCs: Product[] = [
     ],
     image: '/products/pivo/bednar/bottle.webp',
     icon: '/products/pivo/bednar/icon.webp',
-    published: false
+    ingredients: '/products/pivo/bednar/etiq.webp'
   },
   {
     name: 'Inuithead 15°',
@@ -503,7 +503,7 @@ export const beersEn: Product[] = [
     ],
     image: '/products/pivo/bednar/bottle.webp',
     icon: '/products/pivo/bednar/icon.webp',
-    published: false
+    ingredients: '/products/pivo/bednar/etiq.webp'
   },
   {
     name: 'Inuithead 15°',
@@ -827,7 +827,7 @@ export const beersDe: Product[] = [
     ],
     image: '/products/pivo/bednar/bottle.webp',
     icon: '/products/pivo/bednar/icon.webp',
-    published: false
+    ingredients: '/products/pivo/bednar/etiq.webp'
   },
   {
     name: 'Inuithead 15°',
