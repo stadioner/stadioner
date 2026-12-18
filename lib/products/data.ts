@@ -3,14 +3,14 @@ import type { Product, Language } from '@/types/products'
 // Czech products
 export const beersCs: Product[] = [
   {
-    name: 'Mäorihead 13°',
+    name: 'Māorihead 13°',
     subtitle: 'IPL s novozélandskými chmely',
     category: 'pivo',
     categoryLabel: 'Pivo',
     slug: 'maorihead-13',
     url: 'https://eshop.stadioner.cz/maorihead-ipl-13/',
     description:
-      'Mäorihead 13° je India Pale Lager chmelený novozélandskými chmely. Spojuje čistotu ležáku s výraznou chmelovou aromatikou – svěží, moderní a stále dobře pitelný\u00A0speciál.',
+      'Māorihead 13° je India Pale Lager chmelený novozélandskými chmely. Spojuje čistotu ležáku s výraznou chmelovou aromatikou – svěží, moderní a stále dobře pitelný\u00A0speciál.',
     stats: [
       { label: 'TYP', value: 'IPL' },
       { label: 'STUPEŇ', value: '13°' }
@@ -363,14 +363,14 @@ export const watersCs: Product[] = [
 // English products
 export const beersEn: Product[] = [
   {
-    name: 'Mäorihead 13°',
+    name: 'Māorihead 13°',
     subtitle: 'IPL with New Zealand hops',
     category: 'pivo',
     categoryLabel: 'Beer',
     slug: 'maorihead-13',
     url: 'https://eshop.stadioner.cz/maorihead-ipl-13/',
     description:
-      'Mäorihead 13° is an India Pale Lager hopped with New Zealand varieties. It combines lager clarity with expressive hop aroma – fresh, modern, and still easy to drink.',
+      'Māorihead 13° is an India Pale Lager hopped with New Zealand varieties. It combines lager clarity with expressive hop aroma – fresh, modern, and still easy to drink.',
     stats: [
       { label: 'TYPE', value: 'IPL' },
       { label: 'DEGREE', value: '13°' }
@@ -723,14 +723,14 @@ export const watersEn: Product[] = [
 // German products
 export const beersDe: Product[] = [
   {
-    name: 'Mäorihead 13°',
+    name: 'Māorihead 13°',
     subtitle: 'IPL mit neuseeländischen Hopfen',
     category: 'pivo',
     categoryLabel: 'Bier',
     slug: 'maorihead-13',
     url: 'https://eshop.stadioner.cz/maorihead-ipl-13/',
     description:
-      'Mäorihead 13° ist ein India Pale Lager mit neuseeländischen Hopfen. Es verbindet die Klarheit eines Lagers mit ausgeprägter Hopfenaromatik – frisch, modern und trotzdem gut trinkbar.',
+      'Māorihead 13° ist ein India Pale Lager mit neuseeländischen Hopfen. Es verbindet die Klarheit eines Lagers mit ausgeprägter Hopfenaromatik – frisch, modern und trotzdem gut trinkbar.',
     stats: [
       { label: 'TYP', value: 'IPL' },
       { label: 'GRAD', value: '13°' }

@@ -24,7 +24,7 @@ export const TAKEOVER_BEERS: readonly TakeoverBeer[] = [
   },
   {
     id: 'maorihead',
-    name: 'Mäorihead IPL 13°',
+    name: 'Maorihead IPL 13°',
     kegPriceCzk: 1560,
     pour03Czk: 38,
     icon: '/products/pivo/maorihead/icon.webp'
